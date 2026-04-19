@@ -98,10 +98,15 @@ export const forgotPassword = async (req, res) => {
     await user.save();
 
     // In a real app, send an email here. For now, log to console.
-    const baseUrl = process.env.CORS_ORIGIN || 'http://localhost:5174';
+    // Robustly determine the frontend base URL
+    let baseUrl = process.env.FRONTEND_URL || process.env.CORS_ORIGIN || 'http://localhost:5174';
+    
+    // Remove any trailing slash to avoid double slashes in the link
+    baseUrl = baseUrl.replace(/\/$/, '');
+    
     const resetUrl = `${baseUrl}/reset-password/${resetToken}`;
 
-    const message = `You requested a password reset for your SmartResume account.\n\nPlease go to this link to reset your password:\n\n${resetUrl}\n\nIf you did not request this, please ignore this email.`;
+    const message = `You requested a password reset for your SmartResume account.\n\nPlease click the link below to reset your password:\n\n${resetUrl}\n\nOr copy and paste this URL into your browser:\n\n${resetUrl}\n\nIf you did not request this, please ignore this email.`;
 
     try {
       await sendEmail({
