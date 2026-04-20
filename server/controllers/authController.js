@@ -104,7 +104,7 @@ export const forgotPassword = async (req, res) => {
     // Remove any trailing slash to avoid double slashes in the link
     baseUrl = baseUrl.replace(/\/$/, '');
     
-    const resetUrl = `${baseUrl}/reset-password/${resetToken}`;
+    const resetUrl = `${baseUrl}/reset-password/`;//${resetToken}
 
     const message = `You requested a password reset for your SmartResume account.\n\nPlease click the link below to reset your password:\n\n${resetUrl}\n\nOr copy and paste this URL into your browser:\n\n${resetUrl}\n\nIf you did not request this, please ignore this email.`;
 
